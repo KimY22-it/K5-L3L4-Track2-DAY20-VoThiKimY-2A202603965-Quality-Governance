@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "case": "minor_rename",
+      "core": "BLOCK",
+      "core_reason": "BREAKING_REQUIRES_MAJOR",
+      "breaking_exit": 1,
+      "ci_exit": 0,
+      "junit": "minor_rename.xml"
+    },
+    {
+      "case": "major_unapproved",
+      "core": "BLOCK",
+      "core_reason": "MISSING_CONSUMER_APPROVAL",
+      "breaking_exit": 1,
+      "ci_exit": 0,
+      "junit": "major_unapproved.xml"
+    },
+    {
+      "case": "major_approved",
+      "core": "PASS",
+      "core_reason": "MIGRATION_VERIFIED",
+      "breaking_exit": 1,
+      "ci_exit": 0,
+      "junit": "major_approved.xml"
+    }
+  ],
+  "explanation": "DCC breaking đánh giá tương thích cấu trúc giữa hai phiên bản. DCC ci xác thực dữ liệu mẫu với hợp đồng đề xuất. Cổng CP3 còn kiểm tra mức tăng phiên bản, phê duyệt consumer gắn với SHA-256 và migration, nên có thể chặn một ứng viên dù dữ liệu mẫu qua DCC ci."
+}
