@@ -12,4 +12,18 @@ def check_training(rows):
 
     Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch8 s83–s92.
     """
-    raise NotImplementedError("TODO S7: check_training")
+    future_features = set()
+    splits_by_order = defaultdict(set)
+    for row in rows:
+        available_at = parse_utc(row["available_at"])
+        prediction_at = parse_utc(row["prediction_at"])
+        if available_at > prediction_at:
+            future_features.add(row["feature_id"])
+        splits_by_order[row["order_id"]].add(row["split"])
+
+    overlap_orders = sorted(order_id for order_id, splits in splits_by_order.items() if len(splits) > 1)
+    return {
+        "decision": "HOLD" if future_features or overlap_orders else "PASS",
+        "future_features": sorted(future_features),
+        "overlap_orders": overlap_orders,
+    }
