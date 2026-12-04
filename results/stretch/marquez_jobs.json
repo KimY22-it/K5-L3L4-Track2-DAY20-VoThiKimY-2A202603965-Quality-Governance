@@ -1,0 +1,21 @@
+{
+  "http_codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+  ],
+  "jobs": [
+    "ingest_orders",
+    "normalize_orders",
+    "publish_gold",
+    "serve_orders_agent"
+  ],
+  "normalize_orders_run_ids": [
+    "c840ad71-0d4f-544e-8637-065fbd10fef4"
+  ]
+}
